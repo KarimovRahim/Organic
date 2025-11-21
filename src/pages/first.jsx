@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -163,9 +164,11 @@ const First = () => {
               <div key={elem.id} className="w-[335px] rounded-[30px] flex flex-col bg-[#F9F8F8] dark:bg-gray-800 p-[30px] transition-all duration-300 hover:scale-105" data-aos-duration="800" data-aos="fade-up" data-aos-delay={elem.id * 50}>
                 <div className="w-full">
                   <label htmlFor="" className="bg-[#274C5B] dark:bg-[#7EB693] rounded-[14px] font-bold text-[16px] text-[#FFFFFF] pt-1.5 pb-1.5 pr-3 pl-3 transition-colors duration-300">{elem.category}</label>
-                  <div className="w-[280px] h-[325px] bg-center bg-cover bg-no-repeat mt-[15px]"
-                    style={{ backgroundImage: `url(${elem.img})` }}
-                  ></div>
+                  <Link to={`/singe/${elem.id}`}>
+                    <div className="w-[280px] h-[325px] bg-center bg-cover bg-no-repeat mt-[15px]"
+                      style={{ backgroundImage: `url(${elem.img})` }}
+                    ></div>
+                  </Link>
                   <label htmlFor="" className="font-semibold text-[20px] text-[#274C5B] dark:text-white transition-colors duration-300">{elem.name}</label>
                   <div className="w-[280px] border-b-3 border-b-solid border-b-[#DEDDDD] dark:border-b-gray-600 mt-[7px] mb-[11px] transition-colors duration-300">
                     {/* BORDER */}
